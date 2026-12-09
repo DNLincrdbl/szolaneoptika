@@ -21,7 +21,7 @@ const MAG = 1.24;
 /** Where the glasses sit on the stage, in cqw, for the two layouts. Lens centres are fractions of the glasses box. */
 const BOX = {
   wide: { left: 10, top: 9, width: 80 },
-  narrow: { left: -27, top: 2, width: 154 },
+  narrow: { left: -3, top: 4.5, width: 106 },
 };
 const RATIO = 1920 / 665;
 const LENSES = [
