@@ -1,8 +1,9 @@
-import Image from "next/image";
 import PageHero from "@/components/PageHero";
-import CallBand from "@/components/CallBand";
-import Focus from "@/components/Focus";
+import { Check } from "lucide-react";
+import { Call, Perf } from "@/components/home/Sections";
+import { Wrap } from "@/components/home/ui";
 import { OFFERS } from "@/lib/content";
+import { SITE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -11,55 +12,62 @@ export const metadata = pageMeta(
   "Varilux multifokális lencsék 1+1 akcióban, −20% minden egyfókuszú szemüveglencsére, komplett szemüveg már 24 999 Ft-tól a Szolane Optikában.",
 );
 
+/** The offers set as type: the figure says it, the text below gives the conditions. */
 export default function OffersPage() {
   return (
     <>
-      <PageHero kicker="Szolane Optika" title="Akciók" image="/media/akcio-varilux.webp" alt="Varilux 1+1 akció" />
+      <PageHero title="Akciók." lead="Kedvezmények lencsére és komplett szemüvegre." image="/media/try-on.webp" alt="Keret felpróbálása az üzletben" imgClass="object-[60%_30%]" />
 
-      <div className="mx-auto max-w-[90rem] space-y-4 px-5 pb-24 sm:px-8 lg:px-12">
-        {OFFERS.items.map((o, i) => (
-          <section
-            key={o.id}
-            id={o.id}
-            className={`grid scroll-mt-28 overflow-hidden rounded-[2.5rem] lg:grid-cols-[1.2fr_1fr] ${i === 1 ? "bg-emerald text-paper" : "bg-paper-2"}`}
-          >
-            <div className="flex flex-col justify-between gap-10 p-8 sm:p-12">
-              <Focus>
-                <p className={`font-display text-[15vw] leading-[0.85] tracking-[-0.05em] sm:text-[7rem] lg:text-[8.5rem] ${i === 1 ? "text-gold-soft" : "text-emerald"}`}>{o.big}</p>
-              </Focus>
-              <div>
-                <h2 className="max-w-xl text-2xl leading-snug font-medium sm:text-3xl">{o.title}</h2>
-                <div className={`mt-5 max-w-xl space-y-3 text-lg leading-relaxed ${i === 1 ? "text-paper/80" : "text-ink/75"}`}>
-                  {o.text.map((t) => (
+      <section className="py-24 sm:py-32">
+        <Wrap className="grid gap-3">
+          {OFFERS.items.map((o, i) => (
+            <article key={o.id} id={o.id} className="focus-in grid scroll-mt-24 overflow-hidden rounded-[28px] bg-emerald-deep text-paper lg:grid-cols-[0.9fr_auto_1.3fr]">
+              <div className="flex flex-col justify-between gap-10 p-7 sm:p-12 lg:p-16">
+                <p className={`fig text-[clamp(3.75rem,6.6vw,7rem)] whitespace-nowrap ${i === 0 ? "text-gold-soft" : "text-paper"}`}>
+                  {o.big.replace(" Ft", "")}
+                  {o.big.endsWith("Ft") && <span className="ml-2 text-[0.3em] tracking-[-0.02em]">Ft-tól</span>}
+                </p>
+                <p className="text-[14px] text-paper/50">Érvényes 2026. december 31-ig vagy visszavonásig</p>
+              </div>
+              {/* the tear-off line: across on phones, down the middle on wide screens */}
+              <Perf className="text-paper lg:hidden" />
+              <span aria-hidden="true" className="hidden flex-col items-center text-paper lg:flex">
+                <span className="-mt-4 h-8 w-8 shrink-0 rounded-full bg-paper" />
+                <span className="my-3 flex-1 border-l-2 border-dashed border-current opacity-20" />
+                <span className="-mb-4 h-8 w-8 shrink-0 rounded-full bg-paper" />
+              </span>
+              <div className="p-7 sm:p-12 lg:p-16">
+                <h2 className="h-card">{o.title}</h2>
+                <div className="mt-5 space-y-3 text-[16px] leading-relaxed text-paper/70">
+                  {o.text.filter((t) => !t.includes("2026")).map((t) => (
                     <p key={t}>{t}</p>
                   ))}
                 </div>
                 {"includes" in o && o.includes && (
-                  <>
-                    <h3 className="mt-8 font-medium">Az akciós ár tartalmazza:</h3>
-                    <ul className="mt-3 space-y-2">
+                  <div className="mt-8 rounded-[22px] bg-paper/5 p-6 ring-1 ring-paper/10 sm:p-8">
+                    <p className="text-[15px] font-bold">Az akciós ár tartalmazza</p>
+                    <ul className="mt-4 space-y-3">
                       {o.includes.map((x) => (
-                        <li key={x} className="flex gap-3 text-ink/80">
-                          <svg viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-emerald" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                            <circle cx="10" cy="10" r="8.5" />
-                            <path d="M6 10.5l2.6 2.4L14 7.5" />
-                          </svg>
+                        <li key={x} className="flex gap-3 text-[15px] leading-relaxed text-paper/75">
+                          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold text-emerald-deep">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
                           {x}
                         </li>
                       ))}
                     </ul>
-                  </>
+                  </div>
                 )}
+                <a href={SITE.phones[0].href} className="mt-8 inline-flex h-12 items-center rounded-full bg-paper px-6 text-[15px] font-bold text-emerald-deep transition-colors hover:bg-paper-2">
+                  Érdeklődés: {SITE.phones[0].label}
+                </a>
               </div>
-            </div>
-            <div className="relative min-h-[26rem]">
-              <Image src={o.image} alt={o.title} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-            </div>
-          </section>
-        ))}
-      </div>
+            </article>
+          ))}
+        </Wrap>
+      </section>
 
-      <CallBand text="Minden további részlet az üzletben." />
+      <Call />
     </>
   );
 }

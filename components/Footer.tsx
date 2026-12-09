@@ -1,102 +1,100 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HOURS, NAV, SITE, fmtTime } from "@/lib/site";
-import Focus from "./Focus";
+import type { ReactNode } from "react";
+import { NAV, SITE } from "@/lib/site";
+import NoctraLogo from "./NoctraLogo";
 
+const LEGAL = [
+  { href: "/betegtajekoztatok#betegjogi-kepviselo", label: "Betegjogi képviselő" },
+  { href: "/betegtajekoztatok#hazirend", label: "Házirend" },
+  { href: "/betegtajekoztatok#telemedicina", label: "Telemedicina" },
+  { href: "/adatkezeles", label: "Adatkezelés" },
+];
+
+function Col({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 className="font-display text-[19px] font-bold tracking-[-0.02em] text-paper">{title}</h2>
+      <ul className="mt-5 space-y-3 text-[15px]">{children}</ul>
+    </div>
+  );
+}
+
+function Item({ children, href, external }: { children: ReactNode; href: string; external?: boolean }) {
+  const cls = "text-paper/85 transition-colors hover:text-gold-soft";
+  return (
+    <li>
+      {href.startsWith("/") ? (
+        <Link href={href} className={cls}>
+          {children}
+        </Link>
+      ) : (
+        <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          {children}
+        </a>
+      )}
+    </li>
+  );
+}
+
+/** A plain emerald footer across the whole width: the facts in columns and a line of legal text. */
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-emerald-deep text-paper">
-      <div className="mx-auto max-w-[90rem] px-5 pt-20 pb-8 sm:px-8 lg:px-12">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
+    <footer className="bg-emerald-deep text-paper">
+      <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
-            <Focus>
-              <p className="font-display text-5xl leading-[0.95] sm:text-6xl">
-                Lásson <span className="text-gold-soft">élesen.</span>
-              </p>
-            </Focus>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-paper/65">{SITE.description}</p>
+            <Link href="/" aria-label="Szolane Optika, főoldal" className="inline-block">
+              <Image src="/brand/logo-white.png" alt="Szolane Optika" width={1023} height={616} className="h-20 w-auto" />
+            </Link>
           </div>
 
-          <div>
-            <h2 className="text-sm text-gold-soft">Látogass meg</h2>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-draw mt-4 inline-block text-lg leading-snug">
-              {SITE.address.zip} {SITE.address.city},
-              <br />
-              {SITE.address.street}
-            </a>
-            <h2 className="mt-8 text-sm text-gold-soft">Hívj bennünket</h2>
-            <ul className="mt-4 space-y-1 text-lg">
-              {SITE.phones.map((p) => (
-                <li key={p.href}>
-                  <a href={p.href} className="link-draw">
-                    {p.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a href={`mailto:${SITE.email}`} className="link-draw mt-3 inline-block text-paper/80">
-              {SITE.email}
-            </a>
-            <br />
-            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className="link-draw mt-3 inline-flex items-center gap-2 text-paper/80">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+          <Col title="Elérhetőség">
+            <li className="text-paper/85">{SITE.address.full}</li>
+            {SITE.phones.map((p) => (
+              <Item key={p.href} href={p.href}>
+                <span className="tabular-nums">{p.label}</span>
+              </Item>
+            ))}
+            <Item href={`mailto:${SITE.email}`}>{SITE.email}</Item>
+            <Item href={SITE.facebook} external>
               Facebook
-            </a>
-          </div>
+            </Item>
+          </Col>
 
-          <div>
-            <h2 className="text-sm text-gold-soft">Nyitvatartás</h2>
-            <dl className="mt-4 space-y-1.5 text-[15px]">
-              {HOURS.map((h) => (
-                <div key={h.day} className="flex justify-between gap-6 border-b border-paper/10 pb-1.5">
-                  <dt className="text-paper/70">{h.day}</dt>
-                  <dd className="tabular-nums">{h.open ? `${fmtTime(h.open[0])}–${fmtTime(h.open[1])}` : "Zárva"}</dd>
-                </div>
+          <nav aria-label="Oldalak">
+            <Col title="Oldalak">
+              {NAV.filter((l) => l.href !== "/betegtajekoztatok").map((l) => (
+                <Item key={l.href} href={l.href}>
+                  {l.label}
+                </Item>
               ))}
-            </dl>
-          </div>
+            </Col>
+          </nav>
 
-          <nav aria-label="Lábléc">
-            <h2 className="text-sm text-gold-soft">Oldalak</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px] lg:grid-cols-1">
-              {NAV.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="link-draw text-paper/80 hover:text-paper">
-                    {l.label}
-                  </Link>
-                </li>
+          <nav aria-label="Betegtájékoztatók">
+            <Col title="Betegtájékoztatók">
+              {LEGAL.map((l) => (
+                <Item key={l.href} href={l.href}>
+                  {l.label}
+                </Item>
               ))}
-              <li>
-                <Link href="/kapcsolat#tajekoztatok" className="link-draw text-paper/80 hover:text-paper">
-                  Betegtájékoztatók
-                </Link>
-              </li>
-            </ul>
+            </Col>
           </nav>
         </div>
 
-        <Image
-          src="/brand/logo-gold.png"
-          alt=""
-          aria-hidden="true"
-          width={1023}
-          height={616}
-          className="mx-auto mt-20 w-full max-w-[56rem] opacity-90"
-        />
+        {/* the name, huge and faint, above the bottom line */}
+        <p aria-hidden="true" className="pointer-events-none text-center text-[clamp(5rem,20vw,19rem)] leading-[0.8] font-bold tracking-[-0.06em] text-paper/[0.06] select-none">
+          Szolane
+        </p>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-paper/10 pt-6 text-xs text-paper/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-t border-paper/10 py-6 text-[13px] text-paper/50 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.company} · Szolgáltató azonosító: {SITE.providerId} · Nem NEAK-finanszírozott szolgáltató
           </p>
-          <p className="flex items-center gap-4">
-            <span>A képeket biztosította: Pexels</span>
-            <span>
-              Készítette{" "}
-              <a href="https://noctra.hu" target="_blank" rel="noopener" className="text-paper/80 hover:text-paper">
-                NOCTRA
-              </a>
-            </span>
-          </p>
+          <a href="https://noctra.hu" target="_blank" rel="noopener" className="inline-flex items-center gap-2 self-start rounded-full border border-paper/15 px-4 py-2 text-paper/60 transition-colors hover:text-paper md:self-auto">
+            Készítette <NoctraLogo className="h-[0.8em]" />
+          </a>
         </div>
       </div>
     </footer>

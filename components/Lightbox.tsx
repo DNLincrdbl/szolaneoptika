@@ -32,7 +32,7 @@ export default function Lightbox({ items, variant = "gallery" }: { items: Shot[]
 
   return (
     <>
-      <ul className={variant === "docs" ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" : "columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4"}>
+      <ul className={variant === "docs" ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" : "columns-1 gap-3 sm:columns-2 lg:columns-3 [&>li]:mb-3"}>
         {items.map((it, i) => (
           <motion.li
             key={it.src}
@@ -45,7 +45,7 @@ export default function Lightbox({ items, variant = "gallery" }: { items: Shot[]
             <button
               type="button"
               onClick={() => setOpen(i)}
-              className={`group relative block w-full overflow-hidden text-left ${variant === "docs" ? "rounded-xl border border-line bg-white" : "rounded-[1.5rem] bg-paper-2"}`}
+              className={`group relative block w-full overflow-hidden text-left ${variant === "docs" ? "rounded-xl border border-line bg-white" : "rounded-[22px] bg-paper-2"}`}
             >
               <Image
                 src={it.src}

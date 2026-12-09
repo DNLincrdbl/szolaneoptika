@@ -30,7 +30,7 @@ export default function FaceShapes() {
   const face = SUN.faces.find((f) => f.id === id)!;
   const shape = SHAPES[id];
   return (
-    <div className="grid items-center gap-10 rounded-[2rem] bg-paper-2 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid items-center gap-10 focus-in rounded-[28px] bg-paper-2 p-7 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:p-16">
       <div className="relative mx-auto aspect-[200/240] w-full max-w-[22rem]">
         <svg viewBox="0 0 200 240" className="h-full w-full" role="img" aria-label={`${face.name} ajánlott kerettel`}>
           <AnimatePresence mode="wait">
@@ -50,7 +50,7 @@ export default function FaceShapes() {
         </svg>
       </div>
       <div>
-        <h3 className="font-display text-4xl leading-none sm:text-5xl">{SUN.faceTitle}</h3>
+        <h3 className="h-card text-ink">Melyik arcformához melyik keret?</h3>
         <div role="radiogroup" aria-label="Arcforma" className="mt-8 flex flex-wrap gap-2">
           {SUN.faces.map((f) => (
             <button
@@ -59,7 +59,7 @@ export default function FaceShapes() {
               role="radio"
               aria-checked={id === f.id}
               onClick={() => setId(f.id)}
-              className={`rounded-full px-5 py-2.5 text-[15px] transition-colors duration-300 ${id === f.id ? "bg-emerald text-paper" : "bg-paper text-ink/75 hover:text-ink"}`}
+              className={`h-11 rounded-full px-5 text-[15px] font-semibold transition-colors duration-200 ${id === f.id ? "bg-emerald text-paper" : "bg-paper text-ink/70 hover:text-ink"}`}
             >
               {f.name}
             </button>
@@ -72,12 +72,11 @@ export default function FaceShapes() {
             animate={{ opacity: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, filter: "blur(6px)" }}
             transition={{ duration: 0.35 }}
-            className="mt-8 font-display text-3xl leading-[1.2] text-emerald"
+            className="mt-8 max-w-md text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.2] font-bold tracking-[-0.025em] text-emerald"
           >
             {face.tip}
           </motion.p>
         </AnimatePresence>
-        <p className="mt-8 leading-relaxed text-ink/70">{SUN.face}</p>
       </div>
     </div>
   );

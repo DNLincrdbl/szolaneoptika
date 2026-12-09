@@ -5,32 +5,51 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { NAV, SITE } from "@/lib/site";
+import { NAV } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** The page column, as the rest of the site sets it. */
+function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
+}
+
 /**
- * A white capsule fixed at the top of every page: logo, the pages, and the phone call that books an appointment.
- * On small screens the pages open full screen on emerald, each name coming into focus.
+ * Clear over the page top, a blurred emerald bar with a hairline once the page moves.
+ * Logo, the pages, and the gold key that rings the shop.
  */
 export default function Header() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
   // the menu remembers the page it was opened on, so it closes by itself once you navigate away
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+
+  useEffect(() => {
+    const read = () => setScrolled(window.scrollY > 8);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, []);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  const raised = scrolled || open;
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-4 rounded-full border border-line bg-white pr-2 pl-5 shadow-[0_10px_40px_-20px_rgba(10,39,31,0.35)] sm:pl-6">
-          <Link href="/" aria-label="Szolane Optika – kezdőlap" className="shrink-0">
-            <Image src="/brand/logo-ink.png" alt="Szolane Optika" width={1023} height={616} priority className="h-10 w-auto" />
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+          raised ? "bg-white/95 shadow-[inset_0_-1px_0_var(--line),0_10px_30px_-18px_rgba(10,39,31,0.35)] backdrop-blur-xl" : "bg-white shadow-[inset_0_-1px_0_var(--line)]"
+        }`}
+      >
+        <Container className="grid h-[68px] grid-cols-[1fr_auto] items-center gap-6 xl:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" aria-label="Szolane Optika – kezdőlap" className="justify-self-start">
+            <Image src="/brand/logo-ink.png" alt="Szolane Optika" width={1023} height={616} priority className="h-9 w-auto" />
           </Link>
 
-          <nav aria-label="Főmenü" className="hidden lg:block">
+          <nav aria-label="Főmenü" className="hidden xl:block">
             <ul className="flex items-center gap-1">
               {NAV.map((l) => {
                 const active = pathname === l.href;
@@ -39,9 +58,7 @@ export default function Header() {
                     <Link
                       href={l.href}
                       aria-current={active ? "page" : undefined}
-                      className={`rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-300 ${
-                        active ? "bg-emerald text-white" : "text-ink/80 hover:bg-paper-2 hover:text-ink"
-                      }`}
+                      className={`rounded-lg px-3 py-2 text-[14.5px] font-semibold tracking-[-0.01em] transition-colors duration-150 ${active ? "text-emerald" : "text-ink/75 hover:text-emerald"}`}
                     >
                       {l.label}
                     </Link>
@@ -51,73 +68,57 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={SITE.phones[0].href}
-              className="hidden rounded-full bg-emerald px-5 py-3 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-emerald-2 sm:inline-flex"
-            >
-              Időpontfoglalás
-            </a>
+          <div className="flex items-center justify-self-end gap-2 xl:hidden">
             <button
               type="button"
               onClick={() => setOpenOn(open ? null : pathname)}
               aria-expanded={open}
               aria-controls="mobil-menu"
               aria-label={open ? "Menü bezárása" : "Menü megnyitása"}
-              className="grid h-12 w-12 place-items-center rounded-full bg-paper-2 lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-[8px] shadow-[inset_0_0_0_1px_var(--line)] transition-colors duration-150 hover:bg-paper-2 xl:hidden"
             >
-              <span className="relative block h-3 w-5">
-                <span className={`absolute left-0 h-[1.5px] w-5 bg-ink transition-transform duration-500 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-                <span className={`absolute left-0 h-[1.5px] w-5 bg-ink transition-transform duration-500 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+              <span className="relative block h-3 w-4">
+                <span className={`absolute left-0 h-[1.5px] w-4 bg-ink transition-transform duration-200 ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
+                <span className={`absolute left-0 h-[1.5px] w-4 bg-ink transition-transform duration-200 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
               </span>
             </button>
           </div>
-        </div>
+        </Container>
       </header>
 
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobil-menu"
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-emerald-deep px-6 pt-28 pb-10 text-paper lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE }}
+            className="fixed inset-x-0 top-[68px] bottom-0 z-40 overflow-y-auto bg-white text-ink xl:hidden"
           >
-            <nav aria-label="Mobil menü">
-              <ul className="space-y-1">
-                {[{ href: "/", label: "Kezdőlap" }, ...NAV].map((l, i) => (
-                  <motion.li
-                    key={l.href}
-                    initial={{ opacity: 0, filter: "blur(10px)" }}
-                    animate={{ opacity: 1, filter: "blur(0px)" }}
-                    transition={{ duration: 0.9, delay: 0.25 + i * 0.05, ease: EASE }}
-                  >
-                    <Link
-                      href={l.href}
-                      className={`block py-1.5 font-display text-[2.6rem] leading-tight ${pathname === l.href ? "text-gold-soft italic" : "text-paper"}`}
+            <Container className="py-6">
+              <nav aria-label="Mobil menü">
+                <ul>
+                  {[{ href: "/", label: "Kezdőlap" }, ...NAV].map((l, i) => (
+                    <motion.li
+                      key={l.href}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.03 * i, ease: EASE }}
+                      className="border-b border-line"
                     >
-                      {l.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </nav>
-            <div className="mt-10 space-y-2 border-t border-paper/15 pt-6 text-paper/75">
-              {SITE.phones.map((p) => (
-                <a key={p.href} href={p.href} className="block text-lg">
-                  {p.label}
-                </a>
-              ))}
-              <a href={`mailto:${SITE.email}`} className="block">
-                {SITE.email}
-              </a>
-              <p>{SITE.address.full}</p>
-              <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className="block">
-                Facebook
-              </a>
-            </div>
+                      <Link
+                        href={l.href}
+                        aria-current={pathname === l.href ? "page" : undefined}
+                        className={`font-display flex items-center justify-between py-4 text-[1.75rem] ${pathname === l.href ? "text-emerald" : "text-ink"}`}
+                      >
+                        {l.label}
+                      </Link>
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+            </Container>
           </motion.div>
         )}
       </AnimatePresence>

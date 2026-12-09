@@ -30,7 +30,7 @@
   --color-mist: var(--mist);
   --color-line: var(--line);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, sans-serif;
+  --font-display: var(--font-sans-face), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ease-lens: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -54,11 +54,54 @@ body {
   color: var(--emerald-deep);
 }
 
-/* Display type: Funnel Display, medium, set tight. In a layer so utilities can still override it. */
+/* Display type: Instrument Sans, set tight. In a layer so utilities can still override it. */
 @layer components {
   .font-display {
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.035em;
+  }
+
+  /* Section headlines: Instrument Sans, bold and tight. */
+  .h-hero {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  }
+  .h-card {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  }
+  /* One big sentence that opens a page after its hero. */
+  .statement {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    font-size: clamp(2.25rem, 5.4vw, 5.5rem);
+  }
+  .lead {
+    font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+    line-height: 1.6;
+    color: color-mix(in oklab, var(--ink) 68%, transparent);
+  }
+  .fig {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -128,14 +171,112 @@ p {
   }
 }
 
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* A ring of text turning slowly round a mark, the badge in the corner of a photo. */
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.marquee {
+  animation: marquee var(--marquee, 40s) linear infinite;
 }
-.lenis.lenis-stopped {
+
+/* ---------- The house signature: things come into focus ---------- */
+
+/* A page opening pulls focus once, like the last turn of a phoropter dial. */
+@keyframes focus-pull {
+  from {
+    filter: blur(18px);
+    transform: scale(1.08);
+  }
+  to {
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+.focus-pull {
+  animation: focus-pull 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Cards and headlines sharpen as they scroll into view. Browsers without view timelines show them sharp. */
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+/* An eye-chart line, blurred by its row until the chart is in view. */
+@keyframes sharpen {
+  from {
+    filter: blur(var(--b, 0px));
+  }
+  to {
+    filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .focus-in {
+      animation: focus-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .chart-line {
+      animation: sharpen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+/* The hero's words settle a beat after the picture. */
+.rise-in {
+  animation: focus-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+.rise-in-late {
+  animation: focus-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+/* The home page's name comes up letter by letter, out of a soft focus. */
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 0.18em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter-rise {
+    animation: letter-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s + var(--i, 0) * 0.06s) both;
+  }
+}
+
+/* The first-visit opening (components/Intro.tsx): hidden before paint once it has played,
+   and the page's own entrance waits under it until the lenses open. */
+html[data-intro="skip"] #intro {
+  display: none;
+}
+html[data-intro="play"] {
   overflow: hidden;
+}
+html[data-intro="play"] :is(.rise-in, .rise-in-late, .focus-pull, .letter-rise) {
+  animation-play-state: paused;
+}
+/* If the script never runs, the opening steps aside on its own. */
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+#intro {
+  animation: intro-failsafe 0s 7s forwards;
 }

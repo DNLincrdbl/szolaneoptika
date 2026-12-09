@@ -35,7 +35,7 @@ export default function ContactForm() {
   if (state.kind === "ok") {
     return (
       <div className="rounded-[2rem] bg-emerald p-10 text-paper">
-        <p className="font-display text-4xl">Köszönjük, megkaptuk!</p>
+        <p className="font-display text-4xl">Köszönjük, megkaptuk.</p>
         <p className="mt-3 text-paper/80">Üzenetét bizalmasan kezeljük, és hamarosan jelentkezünk.</p>
       </div>
     );

@@ -3,7 +3,7 @@ export const SITE = {
   url: "https://www.szolaneoptika.hu",
   name: "Szolane Optika",
   company: "Szolanehome Kft.",
-  slogan: "Éles látás, biztos választás",
+  slogan: "Optika és szemészet Tápiószelén",
   description:
     "A Szolane Optika modern szemvizsgálattal, minőségi szemüvegekkel és kontaktlencsékkel segít, hogy ügyfeleink élesebben, kényelmesebben és magabiztosabban lássák a mindennapjaikat.",
   address: { street: "Jászberényi út 17.", zip: "2766", city: "Tápiószele", full: "2766 Tápiószele, Jászberényi út 17." },
@@ -39,6 +39,7 @@ export const NAV = [
   { href: "/akciok", label: "Akciók" },
   { href: "/galeria", label: "Galéria" },
   { href: "/rolunk", label: "Rólunk" },
+  { href: "/betegtajekoztatok", label: "Betegtájékoztatók" },
   { href: "/kapcsolat", label: "Kapcsolat" },
 ] as const;
 
@@ -48,7 +49,7 @@ export const DOCTOR = {
   short: "Dr. Böcskei Zsolt",
   title: "szemész szakorvos",
   schedule: "Minden hónap második szombatján, 8:00–12:00",
-  fee: "20.000 Ft",
+  fee: "20 000 Ft",
   services: ["Szemészeti vizsgálat", "Szemüvegfelírás", "Szemnyomásmérés", "Zöld- és szürkehályog-szűrés", "Receptírás"],
 };
 
@@ -66,10 +67,30 @@ export const LICENCES = [
     field: "Optometria",
     code: "0704",
     person: "Rétyiné Bezzeg Anita",
-    role: "a tevékenységet végző szakember (nem szakorvosi szakképesítéssel)",
+    role: "nem szakorvosi szakképesítéssel",
     register: "273960",
     unit: "000039541",
   },
 ];
 
 export const BRANDS = ["Ralph Lauren", "Armani Exchange", "Vogue Eyewear", "Varilux"];
+
+/** The week folded into a few lines: days with the same hours run together, closed days go last. */
+export function weekLines() {
+  const lines: { days: string; time: string }[] = [];
+  let run: typeof HOURS = [];
+  const key = (h: (typeof HOURS)[number]) => (h.open ? `${fmtTime(h.open[0])}–${fmtTime(h.open[1])}` : "");
+  const flush = () => {
+    if (!run.length) return;
+    lines.push({ days: run.length > 1 ? `${run[0].day}–${run[run.length - 1].day.toLowerCase()}` : run[0].day, time: key(run[0]) });
+    run = [];
+  };
+  for (const h of HOURS) {
+    if (!h.open || (run.length && key(run[0]) !== key(h))) flush();
+    if (h.open) run.push(h);
+  }
+  flush();
+  const closed = HOURS.filter((h) => !h.open).map((h) => h.day.toLowerCase());
+  if (closed.length) lines.push({ days: closed.join(", ").replace(/^./, (c) => c.toUpperCase()), time: "zárva" });
+  return lines;
+}

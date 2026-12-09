@@ -37,7 +37,7 @@ export default function LensFrame({ src, alt, priority, className = "" }: { src:
           );
         })}
       </motion.svg>
-      <div className="absolute inset-[7%] overflow-hidden rounded-full bg-paper-2 ring-[10px] ring-ink sm:ring-[14px]">
+      <div className="absolute inset-[7%] overflow-hidden rounded-full bg-paper-2 ring-[6px] ring-emerald-deep sm:ring-[14px]">
         <motion.div style={{ filter }} className="absolute inset-0">
           <Image src={src} alt={alt} fill priority={priority} sizes="(min-width: 1024px) 40vw, 80vw" className="object-cover" />
         </motion.div>

@@ -1,16 +1,21 @@
-import Link from "next/link";
+import { Pill, Wrap } from "@/components/home/ui";
+import EyeChart from "@/components/system/EyeChart";
 
+/** A missing page, read off the eye chart. */
 export default function NotFound() {
   return (
-    <section className="mx-auto flex min-h-[80vh] max-w-[90rem] flex-col items-center justify-center px-5 pt-32 pb-20 text-center">
-      <p className="font-display text-[10rem] leading-none text-ink/80 blur-[6px] select-none sm:text-[16rem]" aria-hidden="true">
-        404
-      </p>
-      <h1 className="mt-4 font-display text-5xl">Ezt az oldalt nem látjuk élesen.</h1>
-      <p className="mt-4 max-w-md text-ink/70">Sajnáljuk, de a keresett oldal nem található. Kérjük, ellenőrizd a megadott URL cím helyességét.</p>
-      <Link href="/" className="mt-8 rounded-full bg-emerald px-7 py-4 text-paper">
-        Vissza a kezdőlapra
-      </Link>
+    <section className="pt-[80px] pb-20">
+      <Wrap>
+        <div className="flex min-h-[calc(100svh-180px)] flex-col items-center justify-center gap-14 rounded-[28px] bg-emerald-deep px-6 py-16 text-paper">
+          <EyeChart rows={["404", "EZT AZ", "OLDALT", "NEM LÁTJUK", "ÉLESEN."]} className="w-full max-w-3xl" />
+          <div className="text-center">
+            <h1 className="text-[17px] text-paper/70">A keresett oldal nem található.</h1>
+            <Pill href="/" tone="white" className="mt-6">
+              Vissza a kezdőlapra
+            </Pill>
+          </div>
+        </div>
+      </Wrap>
     </section>
   );
 }

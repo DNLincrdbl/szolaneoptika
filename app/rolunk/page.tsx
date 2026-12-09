@@ -1,9 +1,9 @@
 import PageHero from "@/components/PageHero";
-import Aperture from "@/components/Aperture";
-import CallBand from "@/components/CallBand";
+import Glasses from "@/components/system/Glasses";
+import { Call } from "@/components/home/Sections";
+import { Wrap } from "@/components/home/ui";
+import { Rows, TypeBand } from "@/components/system/Kit";
 import Licences from "@/components/Licences";
-import Focus, { FocusWords } from "@/components/Focus";
-import { ABOUT } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -12,30 +12,49 @@ export const metadata = pageMeta(
   "A Szolane Optika családi vállalkozás Tápiószelén: szakértelem, gondos odafigyelés és ezermester precizitás a tiszta, kényelmes látásért.",
 );
 
+const VALUES = [
+  { title: "Pontos vizsgálat", text: "Modern műszerekkel és a szemészeti szakorvossal együtt. Nemcsak dioptriát mérünk, hanem képet kapunk a szeme egészségéről is." },
+  { title: "Személyes tanácsadás", text: "Segítünk megtalálni az egyéniségéhez és igényeihez illő szemüveget vagy kontaktlencsét. Nyugodtan, türelmesen, minden kérdésére válaszolva." },
+  { title: "Ezermester precizitás", text: "Finom beállítások, apró részletek, gondos kézimunka. A pontos méréstől a kész szemüveg átadásáig végigkísérjük a folyamatot." },
+];
+
+/** Who we are: one sentence, the story, the photos, what we stand for, the licences. */
 export default function AboutPage() {
-  const [first, second] = ABOUT.sections;
   return (
     <>
-      <PageHero kicker={ABOUT.title} title={first.title} lead={first.text[0]} image="/media/bolt-vizsgalo.webp" alt="A Szolane Optika vizsgálóhelyisége" />
+      <PageHero
+        title="Rólunk."
+        lead="Családi vállalkozás Tápiószelén. Barátságos, szakértői kiszolgálással várunk mindenkit, aki élesebb látásra és kényelmes szemüvegre vágyik."
+        image="/media/bolt-falak.webp"
+        alt="A Szolane Optika keretfalai"
+        imgClass="object-[50%_40%]"
+      />
 
-      <section className="mx-auto max-w-[90rem] px-5 pb-24 sm:px-8 lg:px-12">
-        <FocusWords text={first.text[1]} className="max-w-6xl font-display text-3xl leading-[1.15] sm:text-5xl lg:text-[3.4rem]" />
+      <TypeBand
+        lines={["Ahol a szakértelem", "és a figyelem találkozik."]}
+        cards={[
+          { src: "/media/bolt-vizsgalo.webp", alt: "A vizsgálóhelyiség" },
+          { src: "/media/keretfal-2.webp", alt: "Keretfal az üzletben" },
+        ]}
+      >
+        <p>A Szolane Optika egy kis, családi vállalkozás álmaként indult, ahol a szemüveg soha nem csupán használati tárgy, hanem mindennapi társ.</p>
+        <p>Ezermester múltunk miatt mindig vonzott a precíz munka, a finom beállítások és az apró részletek világa. Ezt a szemléletet vittük át a látásjavításba.</p>
+      </TypeBand>
+
+      {/* the moment: the shop as a pair of glasses, one lens each for the two ends of the job */}
+      <section className="pb-24 sm:pb-36">
+        <Wrap className="px-3 sm:px-10 lg:px-24">
+          <Glasses
+            left={{ src: "/media/bolt-vizsgalo.webp", alt: "A vizsgálóhelyiség", title: "A vizsgálótól", text: "a pontos méréssel kezdünk," }}
+            right={{ src: "/media/keretvalasztas-gyerek.webp", alt: "Keretválasztás", title: "az átadásig.", text: "és végigkísérjük, amíg kész a szemüvege." }}
+          />
+        </Wrap>
       </section>
 
-      <section className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 pb-24 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:px-12 lg:pb-32">
-        <Aperture src="/media/keretvalasztas-gyerek.webp" alt="Keretválasztás gyermekkel" className="aspect-[4/5] rounded-[2rem]" />
-        <div>
-          <Focus>
-            <p className="text-mist">A kezdetek</p>
-          </Focus>
-          <Focus delay={0.1}>
-            <p className="mt-5 font-display text-3xl leading-[1.2] sm:text-[2.6rem]">{second.text[0]}</p>
-          </Focus>
-        </div>
-      </section>
+      <Rows title="Amiben hiszünk." items={VALUES} className="pb-12" />
 
       <Licences />
-      <CallBand text="Lépjen most: foglaljon időpontot vagy látogasson el üzletünkbe!" />
+      <Call />
     </>
   );
 }

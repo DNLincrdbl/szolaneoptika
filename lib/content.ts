@@ -5,7 +5,7 @@
  */
 
 export const HOME = {
-  title: "Szolane Optika – Éles látás, biztos választás",
+  title: "Szolane Optika – Optika és szemészet Tápiószelén",
   lead: "A Szolane Optika modern szemvizsgálattal, minőségi szemüvegekkel és kontaktlencsékkel segít, hogy ügyfeleink élesebben, kényelmesebben és magabiztosabban lássák a mindennapjaikat.",
   about: {
     title: "Rólunk és szemléletünk",
@@ -164,10 +164,10 @@ export const SUN = {
   faceTitle: "Arcforma szerinti keretválasztás",
   face: "A jól megválasztott keret kiemeli az arc előnyeit, miközben kényelmes viseletet biztosít. Kerek arc esetén a szögletes, markánsabb keretek optikailag nyújtják az arcot. Szögletes arcra a lekerekített, ovális formák lágyítják a vonásokat. Ovális arc szinte bármilyen formát elbír, itt inkább a méretre figyeljünk: a keret ne legyen szélesebb az arcnál. Szív alakú archoz a lefelé enyhén szélesedő, könnyed keretek illenek, amelyek kiegyensúlyozzák a homlok és az áll arányát. Mindig próbáljunk fel több formát, és figyeljük, mennyire stabil, csúszik-e az orrnyeregről.",
   faces: [
-    { id: "kerek", name: "Kerek arc", tip: "Kerek arc esetén a szögletes, markánsabb keretek optikailag nyújtják az arcot." },
-    { id: "szogletes", name: "Szögletes arc", tip: "Szögletes arcra a lekerekített, ovális formák lágyítják a vonásokat." },
-    { id: "ovalis", name: "Ovális arc", tip: "Ovális arc szinte bármilyen formát elbír, itt inkább a méretre figyeljünk: a keret ne legyen szélesebb az arcnál." },
-    { id: "sziv", name: "Szív alakú arc", tip: "Szív alakú archoz a lefelé enyhén szélesedő, könnyed keretek illenek, amelyek kiegyensúlyozzák a homlok és az áll arányát." },
+    { id: "kerek", name: "Kerek arc", tip: "Szögletes, markáns keret. Optikailag nyújtja az arcot." },
+    { id: "szogletes", name: "Szögletes arc", tip: "Lekerekített, ovális forma. Lágyítja a vonásokat." },
+    { id: "ovalis", name: "Ovális arc", tip: "Szinte bármi illik hozzá, csak a keret ne legyen szélesebb az arcnál." },
+    { id: "sziv", name: "Szív alakú arc", tip: "Lefelé enyhén szélesedő, könnyed keret. Kiegyensúlyozza az arányokat." },
   ],
   topics: [
     { title: "Miért fontos az UV400 védelem?", text: "A napszemüveg elsődleges feladata a szem védelme az UV-sugárzástól. Az UV400 jelölés azt jelenti, hogy a lencse a 400 nm alatti hullámhosszú UV-A és UV-B sugarak közel 100%-át kiszűri. Ez segít megelőzni a hosszú távú károsodásokat, például a szürkehályog vagy a makuladegeneráció kockázatának növekedését. Fontos tudni, hogy a sötét lencse önmagában nem garancia a védelemre: ha nincs megfelelő UV-szűrés, a kitágult pupilla miatt még több káros sugárzás juthat a szembe. Mindig ellenőrizzük a jelölést, és lehetőleg optikában vagy megbízható szaküzletben vásároljunk." },
@@ -191,7 +191,7 @@ export const OFFERS = {
       big: "1+1",
       title: "1 + 1 pár Varilux multifokális lencse, karc- és törésgaranciával",
       text: [
-        "Varilux multifokális lencsék 1+1 akcióban érhetők el optikánkban. Ha multifokális lencsét választasz, akkor egy második párat ajándékba adunk, akár színezett kivitelben is!",
+        "Varilux multifokális lencsék 1+1 akcióban érhetők el optikánkban. Ha multifokális lencsét választ, egy második párat ajándékba adunk, akár színezett kivitelben is.",
         "Az akció érvényes 2026. december 31-ig vagy visszavonásig.",
         "Minden további részlet az üzletben.",
       ],
@@ -202,7 +202,7 @@ export const OFFERS = {
       big: "−20%",
       title: "Szemüveglencse-akciók",
       text: [
-        "Válasszon egyfókuszú szemüveglencsét 20% kedvezménnyel! Emellett továbbra is elérhető 1+1 multifokális akciónk, hogy még kedvezőbben gondoskodhasson látása kényelméről.",
+        "Válasszon egyfókuszú szemüveglencsét 20% kedvezménnyel. Emellett továbbra is elérhető 1+1 multifokális akciónk, hogy még kedvezőbben gondoskodhasson látása kényelméről.",
         "Meghosszabbítva: 2026. december 31-ig.",
       ],
       image: "/media/akcio-20.webp",
@@ -211,7 +211,7 @@ export const OFFERS = {
       id: "komplett",
       big: "24 999 Ft",
       title: "Komplett szemüveg akció",
-      text: ["Most már 24 999 Ft-tól! Az akció a kijelölt keretekre érvényes. További részletekről érdeklődj üzletünkben!"],
+      text: ["Most már 24 999 Ft-tól. Az akció a kijelölt keretekre érvényes. További részletekről érdeklődjön üzletünkben."],
       includes: [
         "Látásvizsgálat / látásellenőrzés",
         "Normál vastagságú szemüveglencséket (–4,00 és +4,00 dioptria között, valamint legfeljebb 2,00 cylinderig)",
@@ -257,3 +257,87 @@ export const GALLERY = [
   { src: "/media/ralph-lauren.webp", alt: "Ralph Lauren Eyewear", w: 1355, h: 1920 },
   { src: "/media/armani-exchange-kampany.webp", alt: "Armani Exchange szemüvegek", w: 658, h: 1920 },
 ];
+
+/**
+ * Patient notices the shop has to make available: the patient rights representative,
+ * the house rules and the telemedicine leaflet. Transcribed word for word from the
+ * shop's own A4 notices in public/docs, so they can be read, searched and called from the page.
+ */
+export const PATIENT = {
+  title: "Betegtájékoztatók",
+  lead: "A betegjogi képviselő elérhetőségei, intézményünk házirendje és a telemedicinális ellátásról szóló tájékoztató egy helyen. Az eredeti, üzletünkben kifüggesztett dokumentumokat az oldal alján találja.",
+  rights: {
+    title: "Betegjogi képviselet",
+    intro:
+      "Tisztelt Pácienseink! Betegjogaik megismeréséhez és érvényesítéséhez az egészségügyi szolgáltatótól független betegjogi képviselő segítségét kérhetik.",
+    person: {
+      role: "Területileg illetékes betegjogi képviselő",
+      name: "Kölesné Hanák Gabriella",
+      area: "Pest vármegye – Nagykátai járás",
+      phone: { label: "+36 20 489 9551", href: "tel:+36204899551" },
+      email: "gabriella.hanak@ijsz.bm.gov.hu",
+      hours: [
+        { days: "Hétfőtől csütörtökig", time: "8:00–16:30" },
+        { days: "Pénteken", time: "8:00–14:00" },
+      ],
+      office: "Fogadóóra helye és ideje: telefonon történő egyeztetést követően.",
+    },
+    helpTitle: "Miben segíthet a betegjogi képviselő?",
+    help: [
+      "Tájékoztatást ad a betegjogokról és érvényesítésük lehetőségeiről.",
+      "Segít a panasz megfogalmazásában és kivizsgálásának kezdeményezésében.",
+      "Segítséget nyújt az egészségügyi dokumentációhoz való hozzájutásban.",
+      "Írásbeli meghatalmazás alapján, jogszabályi keretek között képviseli a beteget.",
+    ],
+    ijsz: {
+      name: "Integrált Jogvédelmi Szolgálat (IJSZ)",
+      green: { label: "+36 80 620 055", href: "tel:+3680620055" },
+      central: { label: "+36 1 896 9000", href: "tel:+3618969000" },
+      email: "ijsz@ijsz.bm.gov.hu",
+      address: "1134 Budapest, Tüzér utca 33–35.",
+      post: "1365 Budapest, Pf. 646.",
+      web: "https://www.ijsz.hu",
+      foreign: { label: "+36 20 4899 614", href: "tel:+36204899614" },
+    },
+    note: "A betegjogi képviselő az IJSZ munkatársa, az egészségügyi szolgáltatótól független személy. A fenti elérhetőségek sikertelensége esetén az IJSZ zöldszáma hívható.",
+    foreignNote: "On affairs of patients’ rights foreign language patients should contact the following phone number:",
+    checked: "Forrás: IJSZ képviselői névjegyzék. Ellenőrizve: 2026. 11. 18.",
+  },
+  rules: {
+    title: "Házirend",
+    intro:
+      "Kedves Vásárlóink, Pácienseink és Kísérőik! Kérjük, a nyugodt, biztonságos és zavartalan kiszolgálás és betegellátás érdekében tartsák be az alábbiakat.",
+    items: [
+      { title: "Érkezés, időpontfoglalás", text: "Szemészeti és optometriai vizsgálatra előzetes időpont-egyeztetéssel érkezzen. Érkezését jelezze munkatársunknak; késését vagy lemondását mielőbb jelezze. A vizsgálatok időtartama miatt várakozás előfordulhat; az ellátás sorrendjét szakmai szempontok is befolyásolhatják." },
+      { title: "Iratok és egészségügyi adatok", text: "A vizsgálathoz készítse elő személyazonosító okmányát, TAJ-kártyáját (ha van), korábbi leleteit, használt szemüvegét és gyógyszereinek listáját. Tájékoztassa az ellátót betegségeiről, allergiáiról, gyógyszereiről és aktuális panaszairól." },
+      { title: "Vizsgálat és együttműködés", text: "A vizsgálóhelyiségbe munkatársunk hívására lépjen be. A műszereket csak az ellátó utasítása szerint használja. Kérdezzen bátran: a vizsgálatokról érthető tájékoztatás illeti meg; beleegyezésére és az ellátás visszautasítására a jogszabályi rendelkezések irányadók." },
+      { title: "Kísérők és gyermekek", text: "A kísérők jelenlétét a páciens igénye, a betegjogok és a vizsgálat zavartalansága figyelembevételével egyeztetjük. Gyermekek felügyeletéről kísérőjük gondoskodjon. Kiskorú ellátásához szükség szerint törvényes képviselő közreműködése szükséges." },
+      { title: "Higiénia és fertőzésmegelőzés", text: "Kérjük, ügyeljen a tisztaságra, és használja a kihelyezett kézfertőtlenítőt. Láz, fertőző betegség vagy annak gyanúja esetén érkezés előtt egyeztessen telefonon. Kövesse a személyzet aktuális higiénés utasításait." },
+      { title: "Nyugalom és biztonság", text: "Kérjük a kölcsönösen tiszteletteljes viselkedést és a telefonok lehalkítását. Mások nyugalmát, biztonságát és ellátását ne zavarja. Az üzlet és a rendelő helyiségeiben dohányozni, elektronikus cigarettát használni és alkoholt fogyasztani tilos. Értékeire ügyeljen." },
+      { title: "Magánszféra és dokumentáció", text: "Más személyről kép- vagy hangfelvételt csak megfelelő hozzájárulással készítsen. Egészségügyi adatait bizalmasan kezeljük. Dokumentációjához azonosítás után, a jogosultsági szabályok szerint férhet hozzá; más személy részére történő átadás feltételeiről munkatársunk ad tájékoztatást." },
+      { title: "Díjak és fizetés", text: "A szemészeti magánellátás nem NEAK-finanszírozott. Az aktuális díjakról és fizetési lehetőségekről az ellátás, illetve vásárlás előtt tájékozódjon. Kizárólag előzetesen ismertetett és elfogadott díj számítható fel." },
+      { title: "Panaszok és betegjogi képviselet", text: "Észrevételét vagy panaszát jelezheti munkatársunknak, illetve a szolgáltató vezetőjének személyesen vagy írásban, a fenti címen. Független betegjogi képviselőhöz is fordulhat; elérhetősége a külön kifüggesztett tájékoztatóban található." },
+      { title: "Rosszullét, sürgős panasz", text: "Rosszullétét vagy hirtelen kialakult panaszát azonnal jelezze munkatársainknak. Sürgős ellátási igény esetén a szükséges további ellátásról az állapotnak megfelelően kell intézkedni; közvetlen veszély esetén a 112 hívható." },
+    ],
+    outro: "Köszönjük együttműködésüket!",
+    effective: "Hatályos: 2026. november 18-tól",
+  },
+  tele: {
+    title: "Telemedicinális ellátás",
+    kicker: "Betegtájékoztató",
+    items: [
+      { q: "Mit jelent a telemedicina?", a: "Személyes jelenlét nélküli egészségügyi konzultáció, például telefonon vagy videókapcsolaton keresztül. Alkalmazhatóságáról az ellátó szakorvos dönt, a panaszok és a rendelkezésre álló adatok alapján." },
+      { q: "Mire vehető igénybe?", a: "Előzetes egyeztetéssel például korábbi leletek megbeszélésére, orvosi tanácsadásra, a további ellátás egyeztetésére vagy kontrollkonzultációra, ha azt a szakorvos szakmailag megfelelőnek ítéli." },
+      { q: "Hogyan történik az ellátás?", a: "Időpont és kapcsolattartási mód egyeztetése: +36 20 516 77 06. Az ellátás feltételeiről és esetleges díjáról a foglaláskor kérjen tájékoztatást. Készítse elő személyazonosító adatait, TAJ-számát (ha van), korábbi leleteit és gyógyszereinek listáját. Az ellátás elején ellenőrizzük személyazonosságát." },
+      { q: "Milyen korlátai vannak?", a: "A távoli konzultáció során fizikális és műszeres szemvizsgálat nem végezhető. Ha a biztonságos megítéléshez személyes vizsgálat szükséges, a szakorvos erre irányítja. Recept vagy beutaló kiállításáról az orvos a szakmai és jogszabályi feltételek alapján dönt." },
+      { q: "Adatvédelem és dokumentáció", a: "A konzultációról egészségügyi dokumentáció készül. Személyes és egészségügyi adatait a vonatkozó szabályok és a szolgáltató adatkezelési tájékoztatója szerint kezeljük. Leleteit kizárólag az előzetesen egyeztetett csatornán küldje el. Válasszon nyugodt, bizalmas beszélgetésre alkalmas helyet; videókapcsolathoz stabil internet szükséges." },
+      { q: "Ha megszakad a kapcsolat", a: "Próbálja újra felvenni a kapcsolatot az egyeztetett módon, vagy hívja a fenti telefonszámot. Ha a konzultáció nem folytatható biztonságosan, új időpont vagy személyes vizsgálat szükséges." },
+      { q: "Kapcsolat nem sürgős ügyekben", a: "Ha nem sürgős ellátásról van szó, Dr. Böcskei Zsolt Dániel e-mail-címe: bocskeister@gmail.com. Az e-mail nem sürgősségi kapcsolattartási csatorna." },
+    ],
+    booking: { label: "+36 20 516 77 06", href: "tel:+36205167706" },
+    doctorEmail: "bocskeister@gmail.com",
+    urgentTitle: "Sürgős panasz esetén",
+    urgent:
+      "Hirtelen látásromlás, látásvesztés, erős szemfájdalom vagy szemsérülés esetén ne várjon telekonzultációra: kérjen sürgős személyes szemészeti ellátást. Közvetlen veszély esetén hívja a 112-t.",
+  },
+};
